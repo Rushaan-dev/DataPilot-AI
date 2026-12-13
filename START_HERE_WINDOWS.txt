@@ -1,0 +1,48 @@
+CHAT WITH YOUR CSV - START HERE
+===============================
+
+1. Extract the ZIP file to a normal folder, for example:
+   C:\Users\YourName\Desktop\chat_with_csv_ai
+
+2. Open the extracted folder.
+
+3. Double-click:
+   setup_windows.bat
+
+   This creates a private Python virtual environment and installs all packages.
+   It uses the Python version selected by your `python` command (Python 3.14.3
+   in your setup).
+
+4. Add your Gemini API key:
+   - Open the .env file in Notepad or VS Code.
+   - Set GEMINI_API_KEY=your_actual_key
+   - Save the file.
+   You can also paste the key into the app sidebar instead.
+
+5. Double-click:
+   run_windows.bat
+
+6. Streamlit will show a local address, normally:
+   http://localhost:8501
+   Open it in your browser.
+
+7. In the app:
+   - Load the built-in demo dataset or upload your own CSV/Excel file.
+   - For Gemini AI, paste your API key and tick the consent checkbox.
+   - Ask questions in the Chat with Data tab.
+
+IMPORTANT
+---------
+- Do not share your Gemini API key or commit your .env file to GitHub.
+- The app sends only column names, data types, missing/unique counts, row count,
+  and your question to Gemini. It does not send your dataset rows or full file.
+- The application validates the AI plan and executes only predefined Pandas
+  operations. It does not execute arbitrary AI-generated Python.
+- Without a Gemini key, local demo mode supports a limited set of common requests.
+- This is an educational data-analysis tool, not a production security sandbox.
+
+If installation fails:
+- Check that Python is on PATH.
+- Run `python --version` in Command Prompt.
+- Make sure it reports Python 3.14.3.
+- Run setup_windows.bat again and read the first error message.

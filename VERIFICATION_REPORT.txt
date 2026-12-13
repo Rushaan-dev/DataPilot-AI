@@ -1,0 +1,30 @@
+PROJECT VERIFICATION REPORT
+============================
+
+Checks completed during project preparation:
+
+1. Python syntax compilation: all project Python files compiled without syntax errors.
+2. Automated unit tests: 17 tests passed.
+3. Core smoke test: generated the sample dataset, profiled it, ran a grouped
+   average calculation, created a histogram, and generated the Pandas code preview.
+4. Gemini integration test: mocked the current Interactions API response and
+   verified API-key header handling, request endpoint, prompt construction,
+   and JSON response parsing.
+5. Security tests: rejected unsupported analysis intents, unknown columns,
+   invalid filter operators, and invalid chart requests.
+
+Environment limitation:
+The file-generation environment used Python 3.13.5 and did not have Streamlit
+installed, so the full browser UI could not be launched inside that environment.
+The project is configured for Python 3.14.3. Its Windows setup script installs
+the dependencies, checks that Streamlit and the other required packages import,
+compiles the project, and reruns the 17 tests on your computer before you launch it.
+
+Python 3.14 compatibility references:
+- Streamlit documentation lists Python 3.14 as supported:
+  https://docs.streamlit.io/knowledge-base/using-streamlit/sanity-checks
+- pandas 2.3.3 introduced Python 3.14 compatibility:
+  https://pandas.pydata.org/docs/whatsnew/v2.3.3.html
+
+The Gemini API uses the Interactions API and defaults to gemini-4-hydrogen.
+Model access and API quotas depend on your Google AI Studio project and API key.
