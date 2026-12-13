@@ -1,103 +1,289 @@
-# Chat with Your CSV – AI Data Analyst
 
-An educational AI-powered data analysis application. Upload a CSV or .xlsx Excel file, ask questions in natural language, and receive calculated results, interactive charts, a readable Pandas code preview, and an explanation.
+# 🚀 DataPilot AI – AI-Powered Data Science Platform
 
-## Features
+An educational, AI-powered Data Science platform built with **Python, Streamlit, Pandas, and Scikit-learn**.
 
-- CSV and Excel upload
-- Built-in fictional retail dataset for demonstration
-- Automatic schema, missing-value, duplicate, and numeric profiling
-- Gemini-powered natural-language analysis
-- Local demo mode for common requests without an API key
-- Validated analysis plans and allowlisted Pandas operations
-- Filtering, sorting, top-N, value counts, aggregation, descriptive statistics, missing-value and duplicate checks, correlation, and charts
-- Interactive Plotly visualizations
-- View the validated plan and equivalent Pandas code
-- Download analysis results as CSV
-- Conversation history and short follow-up context for the current Streamlit session
-- Unit tests for the validation and analysis engine
+DataPilot AI combines two major capabilities in one application:
 
-## Requirements
+1. **Chat with Your CSV – AI Data Analyst:** Upload datasets, ask questions in natural language, perform data analysis, and generate interactive visualizations.
+2. **AutoML Lab – Automated Machine Learning:** Build, train, evaluate, and compare multiple classification and regression models without manually writing machine-learning training pipelines.
 
-- Python 3.11 or newer (the project is configured for Python 3.14.3; Streamlit and pandas publish Python 3.14-compatible releases)
-- Internet access to install Python packages
-- A Gemini API key for flexible AI-powered questions (optional for local demo mode)
+The platform is designed to make data analysis and machine learning more accessible, transparent, and interactive for students, researchers, and data science beginners.
 
-## Windows installation
+---
 
-1. Extract the ZIP file.
-2. Open the project folder.
-3. Double-click `setup_windows.bat`.
-4. Add your Gemini API key to `.env` (or enter it in the app sidebar).
-5. Double-click `run_windows.bat`.
-6. Open `http://localhost:8501` if the browser does not open automatically.
+# ✨ Key Features
 
-Manual installation:
+## 1. Chat with Your CSV – AI Data Analyst
 
-```powershell
-python --version
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-copy .env.example .env
-streamlit run app.py
-```
+An interactive data analysis workspace that allows users to explore datasets and ask questions using natural language.
 
-## macOS / Linux
+### Features
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-cp .env.example .env
-streamlit run app.py
-```
+- Upload CSV and Excel (.xlsx) datasets.
+- Built-in fictional retail sales dataset for demonstrations.
+- Automatic dataset profiling.
+- Automatic detection of column names and data types.
+- Missing-value analysis.
+- Duplicate-row detection.
+- Numeric descriptive statistics.
+- Dataset preview with CSV download.
+- Natural-language data analysis powered by Google Gemini.
+- Local demo mode for common questions without an API key.
+- Validated analysis plans and allowlisted Pandas operations.
+- Interactive Plotly visualizations.
+- Readable Pandas code preview.
+- Explanation of executed analysis steps.
+- Download analysis results as CSV.
+- Conversation history and short follow-up context within the current Streamlit session.
 
-## Gemini API setup
+### Supported Data Analysis Operations
 
-1. Visit https://aistudio.google.com/apikey
-2. Create an API key.
-3. Open `.env` and set:
+Users can ask questions involving:
 
-```env
-GEMINI_API_KEY=your_actual_api_key
-GEMINI_MODEL=gemini-4-hydrogen
-```
+- Filtering rows.
+- Sorting datasets.
+- Top-N analysis.
+- Value counts and frequency distributions.
+- Group-by aggregation.
+- Descriptive statistics.
+- Missing-value analysis.
+- Duplicate detection.
+- Correlation analysis.
+- Data visualization and chart generation.
 
-4. Restart the app, or paste the key into the sidebar.
-
-The app sends only the dataset schema (column names, data types, missing counts, unique counts, and row count) plus the user's question and a short summary of the last few chat turns to Gemini. It does not send the uploaded dataset rows or full file. The user must explicitly enable the sharing checkbox before Gemini is called.
-
-## Example questions
+### Example Questions
 
 - What is the average sales by region?
 - Show the top 10 products by profit.
-- Count the number of orders in each category.
+- Which columns contain missing values?
+- Calculate the total revenue for each category.
 - Show the distribution of sales.
-- Calculate correlations between numeric columns.
+- Calculate correlations between numerical columns.
 - Give me descriptive statistics for Sales and Profit.
 - Show rows where Region is North.
 - Plot Sales against Quantity as a scatter chart.
 
-The Gemini Interactions API returns a structured analysis plan. The application validates the plan against the uploaded columns and an allowlist of operations before running local Pandas code. The displayed Pandas snippet is a readable equivalent for transparency; arbitrary model-generated Python is never executed.
+### How the AI Analysis Works
 
-## Tests
+1. The user uploads a dataset.
+2. The application profiles the dataset and identifies its schema.
+3. The user asks a question in natural language.
+4. Gemini optionally converts the question into a structured analysis plan.
+5. The application validates the plan against the dataset columns and an allowlist of supported operations.
+6. Approved operations are executed locally using Pandas.
+7. Results, tables, and interactive charts are displayed.
+8. The user can inspect the analysis plan and readable Pandas code.
 
-After installation:
+**Security:** Arbitrary Python code generated by an AI model is never executed. The application validates analysis plans before performing operations.
 
-```bash
-python -m pytest -q
-```
+---
 
-## Project structure
+## 2. AutoML Lab – Automated Machine Learning
+
+AutoML Lab is the machine-learning workspace of DataPilot AI.
+
+It allows users to configure machine-learning experiments, select their preferred algorithms, train multiple models, compare their performance, and export trained models.
+
+Unlike tools that automatically select algorithms without user involvement, DataPilot AI gives users control over which models they want to train.
+
+### Dataset Configuration
+
+- Upload CSV datasets.
+- Upload Excel (.xlsx) datasets.
+- Load a built-in synthetic customer churn demonstration dataset.
+- Select the target variable.
+- Automatically detect the learning task.
+- Manually select Classification or Regression.
+- Select input features.
+- Choose one or multiple machine-learning algorithms.
+- Configure the holdout test-set percentage.
+- Optionally remove duplicate rows before training.
+
+### Classification Algorithms
+
+Users can select one or multiple classifiers.
+
+| Algorithm | Description |
+|---|---|
+| Logistic Regression (LR) | Linear classification algorithm that estimates class probabilities. |
+| Support Vector Classifier (SVC) | Uses support vectors and decision boundaries to classify data. |
+| Random Forest (RF) | Combines multiple decision trees to improve classification performance. |
+| K-Nearest Neighbors (KNN) | Classifies observations using their nearest neighbors. |
+| Artificial Neural Network (ANN) | Uses a multilayer perceptron to learn complex patterns. |
+| Extra Trees Classifier | Uses randomized decision trees for ensemble classification. |
+| Decision Tree Classifier | Uses feature-based decision rules to classify observations. |
+
+### Regression Algorithms
+
+Users can select one or multiple regressors.
+
+| Algorithm | Description |
+|---|---|
+| Linear Regression | Predicts continuous values using linear relationships. |
+| Support Vector Regression (SVR) | Uses support-vector techniques for continuous-value prediction. |
+| Random Forest Regressor | Combines multiple decision-tree predictions. |
+| K-Nearest Neighbors Regressor | Predicts values based on nearby observations. |
+| Artificial Neural Network (ANN) | Uses a neural network to predict continuous values. |
+| Extra Trees Regressor | Uses randomized decision trees for regression. |
+| Decision Tree Regressor | Predicts continuous values using tree-based rules. |
+
+### Data Preprocessing
+
+The AutoML engine automatically handles important preprocessing operations.
+
+**Numerical Features**
+- Missing-value imputation using the median.
+- Feature scaling using StandardScaler.
+
+**Categorical Features**
+- Missing-value imputation using the most frequent value.
+- Categorical encoding using OneHotEncoder.
+- Handling of previously unseen categories.
+
+**Additional Processing**
+- Removal of rows with missing target values.
+- Conversion and validation of regression targets.
+- Removal of unusable or constant input features.
+- Optional duplicate-row removal.
+- Validation of minimum dataset and class sizes.
+
+The preprocessing steps are integrated into Scikit-learn pipelines to ensure that transformations are fitted within the training and cross-validation process.
+
+### Model Training and Validation
+
+AutoML uses different validation strategies depending on the selected learning task.
+
+**Classification**
+- Stratified train-test splitting.
+- Stratified K-Fold cross-validation.
+- Weighted F1-score for model comparison.
+- Maximum of five cross-validation folds, depending on available class samples.
+
+**Regression**
+- Train-test splitting.
+- K-Fold cross-validation.
+- R² score for model comparison.
+
+The model with the highest mean cross-validation score is selected as the best model.
+
+The holdout test dataset is kept separate from model selection and is used for final performance evaluation.
+
+### Model Evaluation Metrics
+
+**Classification Metrics**
+
+- Accuracy
+- Precision
+- Recall
+- Weighted F1-score
+- Balanced Accuracy
+- Confusion Matrix
+
+**Regression Metrics**
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+### Model Comparison
+
+AutoML provides a comparison of the selected algorithms, including:
+
+- Cross-validation scores.
+- Cross-validation standard deviation.
+- Holdout test performance.
+- Best-performing model identification.
+
+Interactive Plotly visualizations help users understand the differences between trained models.
+
+### Model Explainability
+
+The Explainability section uses **Permutation Feature Importance**.
+
+It evaluates how much a model's performance changes when an individual feature is randomly shuffled.
+
+Features that cause a greater performance reduction when shuffled are considered more influential for that particular experiment.
+
+The application displays:
+
+- Feature importance rankings.
+- Top influential features.
+- Interactive feature importance charts.
+
+Note: Permutation importance indicates predictive contribution, not causation. It is not the same as SHAP or Integrated Gradients.
+
+### Predictions and Model Export
+
+Users can inspect and download:
+
+- Actual versus predicted values.
+- Holdout predictions.
+- Model comparison results.
+- Trained machine-learning pipelines.
+
+Supported exports:
+
+- `automl_predictions.csv`
+- `best_automl_model.joblib`
+- `automl_model_comparison.csv`
+
+The exported Joblib pipeline contains the fitted preprocessing steps and the selected trained model.
+
+---
+
+# 🎨 User Interface and Experience
+
+DataPilot AI includes a modern, responsive Streamlit interface.
+
+### Interface Features
+
+- Modern dashboard layout.
+- Light theme.
+- Dark theme.
+- Shared theme preference across application pages.
+- Interactive charts and visualizations.
+- Sidebar-based navigation.
+- Dataset upload controls.
+- Clear model configuration options.
+- Organized experiment results.
+- Downloadable outputs.
+
+Both Chat with Your CSV and AutoML Lab share the same application environment.
+
+---
+
+# 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | Interactive web application and UI |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine learning, preprocessing, model training, and evaluation |
+| Plotly | Interactive charts and visualizations |
+| Google Gemini API | Natural-language analysis plan generation |
+| Joblib | Saving and exporting trained ML models |
+| Python-dotenv | Managing environment variables |
+| Pytest | Unit testing |
+
+---
+
+# 🏗️ Project Architecture
+
+The project is organized into separate modules to maintain code readability and separation of responsibilities.
 
 ```text
 chat_with_csv_ai/
+│
 ├── app.py
-├── check_environment.py
+│
+├── pages/
+│   └── automl_lab.py
+│
 ├── core/
+│   ├── __init__.py
 │   ├── profiler.py
 │   ├── planner.py
 │   ├── security.py
@@ -105,26 +291,303 @@ chat_with_csv_ai/
 │   ├── charts.py
 │   ├── code_preview.py
 │   └── sample_data.py
-├── tests/
-│   ├── test_security.py
-│   └── test_engine.py
+│
 ├── data/
 │   └── sample_sales_data.csv
-├── .streamlit/
-│   └── config.toml
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_charts.py
+│   ├── test_engine.py
+│   ├── test_planner.py
+│   └── test_security.py
+│
 ├── .env.example
+├── .gitignore
 ├── requirements.txt
+├── README.md
+├── check_environment.py
 ├── setup_windows.bat
 ├── run_windows.bat
 ├── run_mac_linux.sh
-└── START_HERE_WINDOWS.txt
+├── START_HERE_WINDOWS.txt
+└── VERIFICATION_REPORT.txt
 ```
 
-## Important limitations
+### Core Module Responsibilities
 
-- This is a student/educational prototype, not a production multi-user service.
-- Large files may use substantial RAM. The app currently limits uploads to 100 MB.
-- The local demo planner supports a limited set of common requests, including missing-value and duplicate checks. Gemini is needed for flexible natural-language interpretation.
-- Model explanations are not proof of causal reasoning or clinical validity.
-- Do not upload confidential or regulated data unless you have permission and have reviewed the applicable data-handling requirements.
-- The application does not modify the original uploaded file.
+| Module | Responsibility |
+|---|---|
+| `app.py` | Main Chat with Your CSV application and user interface. |
+| `pages/automl_lab.py` | AutoML interface, preprocessing, model selection, training, evaluation, explainability, and exports. |
+| `core/profiler.py` | Dataset profiling and data-quality analysis. |
+| `core/planner.py` | Gemini-powered and offline analysis planning. |
+| `core/security.py` | Analysis-plan validation and operation allowlisting. |
+| `core/engine.py` | Execution of validated Pandas operations. |
+| `core/charts.py` | Interactive chart generation. |
+| `core/code_preview.py` | Readable Pandas code generation. |
+| `core/sample_data.py` | Built-in fictional retail dataset generation. |
+| `tests/` | Unit tests for application components. |
+
+---
+
+# ⚙️ Requirements
+
+- Python 3.11 or newer.
+- Python 3.14.3 used in the development environment.
+- Internet connection for installing dependencies.
+- Gemini API key for flexible AI-powered natural-language analysis (optional).
+- VS Code or another Python IDE (recommended).
+
+All Python dependencies are listed in `requirements.txt`.
+
+---
+
+# 💻 Installation and Setup
+
+## Windows Installation
+
+### Method 1: Automatic Setup
+
+1. Download or clone the repository.
+2. Extract the ZIP file if downloaded.
+3. Open the project folder.
+4. Double-click `setup_windows.bat`.
+5. Configure your Gemini API key if you want AI-powered analysis.
+6. Double-click `run_windows.bat`.
+7. Open the application in your browser.
+
+Application URL:
+
+```text
+http://localhost:8501
+```
+
+### Method 2: Manual Installation
+
+Open PowerShell inside the project directory.
+
+**Step 1: Check Python**
+
+```powershell
+python --version
+```
+
+**Step 2: Create a virtual environment**
+
+```powershell
+python -m venv .venv
+```
+
+**Step 3: Activate the environment**
+
+```powershell
+.venv\Scripts\activate
+```
+
+**Step 4: Upgrade pip**
+
+```powershell
+python -m pip install --upgrade pip
+```
+
+**Step 5: Install dependencies**
+
+```powershell
+pip install -r requirements.txt
+```
+
+**Step 6: Create environment configuration**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Step 7: Start the application**
+
+```powershell
+streamlit run app.py
+```
+
+---
+
+## macOS / Linux Installation
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Create the environment configuration:
+
+```bash
+cp .env.example .env
+```
+
+Start the application:
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 🤖 Google Gemini API Configuration
+
+Gemini integration is optional.
+
+Without an API key, users can still use the local demo planner for supported common analysis requests.
+
+For flexible natural-language analysis, configure Gemini.
+
+### Step 1: Generate an API Key
+
+Visit:
+
+https://aistudio.google.com/apikey
+
+Create an API key from Google AI Studio.
+
+### Step 2: Configure the Environment
+
+Open the `.env` file and add:
+
+```env
+GEMINI_API_KEY=your_actual_api_key
+GEMINI_MODEL=gemini-4-hydrogen
+```
+
+Replace the placeholder with your actual API key.
+
+### Step 3: Restart the Application
+
+```powershell
+streamlit run app.py
+```
+
+Alternatively, enter your API key directly into the application sidebar.
+
+### Privacy and Data Handling
+
+DataPilot AI uses an explicit consent mechanism before making Gemini API requests.
+
+When AI mode is enabled, the application sends:
+
+- Dataset column names.
+- Data types.
+- Missing-value counts.
+- Unique-value counts.
+- Dataset row count.
+- User questions.
+- Short recent conversation context.
+
+**The full uploaded dataset and its individual rows are not sent to Gemini.**
+
+The actual data analysis operations are performed locally using Pandas.
+
+Users can also continue using supported local demo functionality without enabling Gemini.
+
+---
+
+# 🧪 Running Unit Tests
+
+The project includes unit tests for important application components.
+
+To run the tests, activate the virtual environment and execute:
+
+```bash
+python -m pytest -q
+```
+
+The test suite covers:
+
+- Analysis-plan security validation.
+- Data-analysis engine functionality.
+- Chart generation.
+- Analysis planner behavior.
+
+---
+
+# 🔒 Security and GitHub
+
+The repository excludes sensitive configuration and unnecessary development files.
+
+Do not upload:
+
+- `.env`
+- `.venv/`
+- `.streamlit/secrets.toml`
+- Python cache directories.
+- Generated model files.
+- Temporary files.
+- API keys or other credentials.
+
+The `.env.example` file is provided as a configuration template and should contain no real API key.
+
+---
+
+# ⚠️ Important Limitations
+
+- DataPilot AI is an educational/student project, not a production multi-user service.
+- CSV and Excel uploads are limited to 100 MB in the main application.
+- Large datasets may require substantial RAM.
+- Local natural-language planning supports a limited range of common requests.
+- Flexible natural-language interpretation requires Gemini API access.
+- AutoML performance depends on dataset quality, sample size, feature selection, and target distribution.
+- The generic AutoML validation uses random train-test splitting and is not designed for patient-independent medical research evaluation.
+- Permutation Feature Importance is not proof of causal relationships.
+- Model predictions and explanations are not guarantees of real-world performance.
+- The application does not modify the original uploaded dataset.
+- This application is not intended for clinical diagnosis or other high-stakes decision-making.
+
+---
+
+# 🚀 Future Improvements
+
+Potential future extensions include:
+
+- Additional machine-learning algorithms.
+- Hyperparameter optimization.
+- Advanced feature engineering.
+- More advanced explainability methods such as SHAP.
+- Additional visualization options.
+- Model prediction interfaces for new datasets.
+- Experiment history and persistent model management.
+- Additional data formats.
+- Advanced automated feature selection.
+- More extensive automated testing.
+
+---
+
+# 👨‍💻 Project Information
+
+**Project Name:** DataPilot AI
+
+**Category:** AI-Based Data Science Tool
+
+**Type:** Educational Data Science and Machine Learning Application
+
+**Main Modules:**
+1. Chat with Your CSV – AI Data Analyst.
+2. AutoML Lab – Automated Machine Learning.
+
+**GitHub Repository:**
+
+https://github.com/Rushaan-dev/DataPilot-AI
+
+---
+
+# 📄 License and Usage
+
+This project was developed for educational and academic purposes.
+
+Users are encouraged to explore the code, understand the implemented data-science workflows, and use the application for learning and experimentation.
